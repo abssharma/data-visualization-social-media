@@ -1,0 +1,447 @@
+
+
+.main {
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#donut_chart2 {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.vis10-main-slice {
+  cursor: pointer;
+  stroke: #f0f0f0;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.sub-slice {
+  stroke: #f0f0f0;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.max-slice {
+  stroke: #ffd700;
+  stroke-width: 5px;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+.category-label {
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+}
+
+.percent-label {
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  fill: #ffffff;
+  text-anchor: middle;
+  cursor: pointer;
+}
+
+.sub-percent-label {
+  font-size: 11px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  fill: #ffffff;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.legend text {
+  font-size: 11px;
+  line-height: 1.4em;
+}
+
+.legend rect {
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.legend-color-box {
+  width: 14px;
+  height: 14px;
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.legend-text {
+  font-size: 11px;
+  line-height: 1.4em;
+}
+
+.subcategory-legend text {
+  font-size: 11px;
+  fill: #333;
+  font-family: Arial, sans-serif;
+}
+
+.subcategory-legend .sub-legend-item rect {
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.sub-legend-color-box {
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.sub-legend-text {
+  font-size: 11px;
+  fill: #333;
+  font-family: Arial, sans-serif;
+}
+
+.sub-slice-overlay {
+  stroke: #ffffff;
+  stroke-width: 2px;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.sub-chart-title {
+  font-size: 18px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  fill: #333;
+  text-anchor: middle;
+}
+
+.max-contribution-indicator text,
+.max-label-text {
+  font-size: 12px;
+  font-weight: bold;
+  fill: #ff6b00;
+  font-family: Arial, sans-serif;
+  text-anchor: middle;
+}
+
+.connection-line {
+  stroke: #999;
+  stroke-width: 2px;
+  stroke-dasharray: 5,5;
+}
+
+#arrowhead path {
+  fill: #999;
+}
+
+.arrow-path {
+  fill: #999;
+}
+
+#chart-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 80px auto;
+  overflow: hidden;
+}
+
+#chart-section h2 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#chart-section p {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#chart-section > div {
+  width: 100%;
+  overflow: hidden;
+}
+
+#chart-section svg {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+#vis10_intro {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+#outro {
+  max-width: 800px;
+  margin: 40px auto 80px;
+}
+
+#visualization11 {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+}
+
+#visualization11 h2 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#visualization11 p {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#connection2 {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.connection2-area-online {
+  fill: #FF8C00;
+  opacity: 0.92;
+}
+
+.connection2-area-offline {
+  fill: #8B0000;
+  opacity: 0.9;
+}
+
+.connection2-bands rect {
+  fill: #FF6B6B;
+}
+
+.connection2-focus-line {
+  stroke: #DC143C;
+  stroke-width: 1.2px;
+  stroke-dasharray: 4,4;
+}
+
+.connection2-tooltip text {
+  font-family: Arial, sans-serif;
+}
+
+.connection2-axis path,
+.connection2-axis line {
+  stroke: #333;
+  stroke-width: 1px;
+  shape-rendering: crispEdges;
+}
+
+.connection2-axis text {
+  font-size: 11px;
+  fill: #000;
+}
+
+.connection2-axis-years text {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connection2-axis-months text {
+  font-size: 8px;
+  fill: #111;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 2px;
+}
+
+.connection2-point-online {
+  fill: #FF8C00;
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.connection2-point-offline {
+  fill: #8B0000;
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.connection2-label-online,
+.connection2-label-offline {
+  font-size: 10px;
+  font-family: Arial, sans-serif;
+  fill: #111;
+}
+
+#visualization12 {
+  max-width: 100%;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+#visualization12 h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+#visualization12 h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2), transparent);
+  border-radius: 2px;
+}
+
+#visualization12 h3 {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+#visualization12 > p, #visualization11 > p, #vis10_intro, #chart-section > p {
+  text-align: center;
+  margin: 0 auto 32px;
+  max-width: 900px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #444;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 247, 245, 0.95) 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid rgba(0, 0, 0, 0.15);
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+#visualization12 p {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#connection3-container {
+  margin: 20px auto;
+  text-align: center;
+  width: 100%;
+  max-width: 1600px;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+#connection3 {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+#connection3-controls {
+  width: 100%;
+  max-width: 1600px;
+  margin: 20px auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.connection3-tooltip {
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.connection3-year-label {
+  font-family: Arial, sans-serif;
+}
+
+.connection3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #ddd;
+  outline: none;
+  border-radius: 3px;
+  width: 100%;
+  margin: 0;
+}
+
+.connection3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #4CAF50;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.connection3-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #4CAF50;
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+}
+
+.connection3-slider-ticks {
+  font-family: Arial, sans-serif;
+}
+
+.connection3-legend text {
+  font-family: Arial, sans-serif;
+}
+
+/* Conclusion Section Styling */
+#conclusion-section {
+  max-width: 950px;
+  margin: 80px auto;
+  padding: 60px 50px;
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 247, 245, 0.98) 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border-top: 5px solid #5d0202;
+  overflow: hidden;
+}
+
+#conclusion-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #5d0202, transparent);
+  opacity: 0.3;
+}
+
+#conclusion-section h1 {
+  margin-top: 0;
+  margin-bottom: 40px;
+  font-size: 42px;
+  position: relative;
+  padding-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+#conclusion-section p {
+  font-size: 18px;
+  line-height: 2;
+  color: #333;
+  text-align: justify;
+  text-align-last: center;
+  margin: 0;
+  padding: 30px 20px;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}

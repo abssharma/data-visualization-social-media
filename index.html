@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css">
+
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="chitwan-styles.css">
+    <title>Project</title>
+  </head>
+  <body>
+    <div class="center"></div>
+  
+  <div>
+      <header>
+        <h2>Social Media: Connection or Corruption?</h2>
+        <h5>Zaina Mushtaq - zmushta1@asu.edu</h5>
+        <h5>Mani Sindhu Vemaraju-mvemaraj@asu.edu</h5>
+        <h5>Abhinav Sharma - ashar299@asu.edu</h5>
+        <h5>Rishitha Peddagouni - rpeddago@asu.edu</h5>
+        <h5>Chitwandeep Kaur Palne - cpalne@asu.edu</h5>
+      </header>
+
+      <br> 
+      <h1>How Social Media Contributes to the Corruption of People</h1>
+      <div id="scatterplot">
+        <h3>Social Media Usage, Hours of Sleep, Mental Health, and Academic Performance</h3>
+          <p id="vis10_intro">
+            With the widespread use of social media and increase in phone addiction and screentime, 
+            longterm effects of social media use can be easily seen. Higher social media use is linked to less sleep, 
+            with academics and mental health being affected as well. 
+          </p>
+      </div>
+      
+      <!-- addiction and academics statistics display -->
+      <div class="stat-box">
+        <div class="stat-value" id="addicted-percentage">0</div>
+        <div class="stat-label"> of students have moderate to severe addiction <br> (average usage ≥ 4 hrs per day)</div>
+      </div>
+      <br>
+      <div class="stat-box">
+        <div class="stat-value" id="academic-percentage">0</div>
+        <div class="stat-label">Of students say social media affects their academics</div>
+      </div>
+
+      <br><br>
+
+      <div id="sankey-diagram">
+        <h3>Social Media Impact: Usage → Addiction → Academic Impact → Relationship Impact</h3>
+      </div>
+      <p id="vis10_intro">
+        This Sankey diagram shows the flow from social media use to academic and relationship impact.
+        Even students with moderate usage (3-5 hours per day) show significant flow into 
+        academic impact categories, demonstrating that social media affects academics well 
+        before reaching "high addiction" levels.
+      </p>
+
+      <div id="boxplot-section">
+        <h4>Boxplot: Self-Comparison vs Feeling Depressed</h4>
+        <div id="boxplot"></div>
+        <div class="box-tooltip" id="boxplot-tooltip"></div>
+        <div id="boxplot-legend"></div>
+        <p id="vis10_intro">
+          This boxplot shows a clear positive relationship between how often people compare themselves to others on social media and how frequently they feel depressed or down. Individuals with lower comparison levels (groups 1 and 2) tend to report lower depressive feelings, with medians around 2–3. As comparison frequency increases (groups 3–5), both the median and overall spread of depressive feelings rise, indicating that those who compare themselves more often are more likely to feel depressed. The highest comparison group (5) shows the greatest median and upper range, suggesting that frequent self-comparison on social media is associated with stronger or more frequent negative emotional experiences.
+        </p>
+      </div>
+      <div id="heatmap">
+        <h4>Heatmap: Addiction Score vs Conflicts</h4>
+        <div id="heatmap-tooltip" class="heatmap-tooltip"></div>
+      </div>
+      <p id="vis10_intro">
+        This heatmap illustrates the relationship between students’ social media addiction scores (x-axis) and the frequency of conflicts caused by social media use (y-axis). Darker cells represent a higher number of students. The visualization shows that conflicts become more common as addiction scores increase: very few conflicts occur at lower addiction levels (scores 2–4), while the highest concentrations appear at addiction scores 5, 7, and 8, with notable peaks such as 207 students reporting conflicts at score 7 and 133 students at score 8. Overall, the heatmap suggests that higher social media addiction is strongly associated with a greater likelihood of experiencing conflicts due to social media use.
+      </p>
+
+      <br>
+      <div id="grouped-bar">
+        <h4>Grouped Barchart: Social Media Addiction Impact Analysis</h4>
+        <div class="description" style="text-align:center;max-width:900px;margin:0 auto;">
+        <p>The grouped bar chart presented here illustrates the growing impacts of social media addiction from the mildest to the most severe cases. Addiction categories—<strong>Low, Moderate, or High</strong>—are represented by each bar group, and the colored bars in each group depict the percentage of students affected by the four most important life impacts.</p>
+        <div style="display: flex;justify-content: space-between;margin: 25px 0;gap:30px;">
+          <div style="flex: 1;">
+            <strong style="color: #dc3545;">Key Insights:</strong>
+            As the severity of addiction goes up, students experience a continuous drop in their academic performance, suffer from lack of sleep (getting less than 6 hours of sleep each night), have more disputes in their relationships, and their mental health condition worsens.          </div>
+          <div style="flex: 1;">
+            <strong style="color: #007bff;">Interaction:</strong>
+            Utilize the legend to sift through impact categories or utilize the control buttons to make all impacts visible or hidden. Move the cursor over the bars for comprehensive statistics.
+        </div>
+        </div>
+        </div>
+        <div id="statsCards" class="stats-cards"></div>
+        <div class="control-panel">
+            <button class="control-btn" onclick="selectAll()">Show All</button>
+            <button class="control-btn" onclick="deselectAll()">Hide All</button> 
+        </div>
+        <div class="chart-container">
+            <svg id="chart"></svg>
+            <div class="tooltip"></div>
+        </div>
+        <div id="legend" class="legend"></div>
+        </div>
+        <div id="parallel-coords-section">
+          <h4>Parallel Coordinate Plot: Technology Impact on Mental Health</h4>
+          <div class="description" style="text-align: center;max-width: 900px;margin: 0 auto;">
+            <p style="margin-bottom: 20px;font-size: 16px;">
+              Parallel coordinates are used in the visualization to show the placement of each user with respect to four important aspects of the impact of technology on mental health: <strong>Digital Addiction, Attention Destruction, Mental Health Damage, and Theft of Time</strong>.Each line corresponds to the complete profile of an individual user.
+            </p>
+          <div style="display: flex;justify-content: space-between;margin: 25px 0;gap:30px;">
+          <div style="flex: 1;">       
+            <strong style="color: #28a745;">Color Coding:</strong>
+            The colors of the lines represent the overall categorization of the users, from <span style="color: #28a745; font-weight: bold;">healthy (green)</span> to <span style="color: #dc3545; font-weight: bold;">severely corrupted (red)</span>.High peaks of lines in several dimensions suggest that such users are suffering from multiple negative impacts of technology overuse.</p>
+          </div>
+          <div style="flex:1;">
+            <strong style="color: #007bff;">Exploration:</strong>
+            Bring your mouse pointer over any line to reveal detailed user information and demographics. Select legend items to apply filtering based on the classification levels and to concentrate on particular user groups.          </div>
+        </div>
+        </div>
+          <div id="parallel-coords"></div>
+          <div id="parallel-legend" class="parallel-legend"></div>
+        </div>
+        <h1>How Social Media Contributes to the Connection of People</h1>
+        <h2>Understanding Why People Use Social Media</h1>
+          <p id="vis10_intro">
+            Social media has become integral to daily life for billions of people worldwide. According to
+            <a href="https://datareportal.com/global-digital-overview" target="_blank">DataReportal</a>, there are
+            <strong>5.66 billion active social media users</strong> globally - <strong>68.7 percent of the world's
+              population</strong>.
+            With <strong>96.9 percent of adult internet users aged 16+</strong> using social platforms monthly,
+            understanding why
+            people engage with these platforms is crucial for understanding modern digital behavior.
+          </p>
+      <div id="chord">
+        <h4>A circular map revealing the strongest mutual social ties between 12 countries, with ribbon thickness showing interconnectedness strength via social media platforms</h4>
+      </div>
+
+      <div id="bump">
+        <h4>A month-to-month ranking of social platforms, highlighting how leaders rise and fall as people’s go-to ways of staying connected change</h4>
+      </div>
+
+      <div id="donut">
+        <h4>Nested donut of monthly connection activity where inner ring is category share and outer ring is each category’s platform breakdown</h4>
+      </div>
+
+      <!-- TO DO: ADD A NEW DIV FOR EACH OF YOUR VISUALIZATIONS HERE -->
+       <!-- make sure you set id= whatever you named it in your JS file -->
+  </div>
+  <main>
+    <section id="visualization12">
+      <h2>World map showing internet usage across the globe</h2>
+      <p>
+        This dataset shows every country and the percentage of its population that used the internet between 2000 and 2023. You can hover over any country to see the country name and internet usage. 
+        Using the sliding bar at the bottom you can scroll through the years and watch how the map changes over time. 
+        The map is colored like a heatmap to clearly show low vs high internet usage. The countries colored in a gray color are those which have no data available in the kaggle dataset.
+        As you move through the years, the shift from light to darker colours across almost all regions highlights how access to the internet has rapidly spread worldwide. 
+        This visualisation shows that the boom in social media and online platforms is consistent across the globe and that being online has now become a primary way for people to stay connected, communicate, work, learn, and participate in everyday life.
+
+      </p>
+      <h3>Global Internet Usage (2000-2023)</h3>
+      <div id="connection3-container">
+        <svg id="connection3"></svg>
+        <div id="connection3-controls"></div>
+      </div>
+      <p>
+        <em>Data source: <a href="https://www.kaggle.com/datasets/meleknur/global-internet-usage-by-country-2000-2023"
+            target="_blank">Kaggle - Global Internet Usage by Country</a></em>
+      </p>
+    </section>
+
+    <section id="visualization11">
+      <h2>When the offline world closed, online connection expanded</h2>
+      <p>
+        This mirrored area chart uses global pandemic era data (2019 – 2023) to show how online social media usage surged while offline activity shrank during waves of the pandemic such as the first lockdown and the Delta wave. 
+        The orange stream above zero shows the percentage change in social media usage vs. 2019, while the red stream below zero represents the drop in offline activity relative to the same baseline. 
+        You can hover across the chart to see the exact values and a short narrative for each point in time.
+        The pattern highlights that when people could no longer meet in person and daily life moved indoors, many turned to social media to fill the gap. 
+        In a time that felt isolating and often emotionally heavy, platforms like Instagram, WhatsApp, TikTok and Zoom became essential spaces to talk to friends and family, share updates, join online communities, and even attend classes, events and work meetings. 
+        This visualisation shows how, in those dire moments, social media became a primary way to stay connected, cope with uncertainty, and access information, entertainment and support.
+
+      </p>
+      <svg id="connection2" width="1600" height="380"></svg>
+    </section>
+
+    <section id="chart-section">
+      <h2>
+        Why People Use Social Media
+      </h2>
+      <p>
+        What drives people to spend an average of <strong>18 hours and 36 minutes per week</strong> on social media? 
+        The motivations vary from staying connected with loved ones to professional networking, entertainment to shopping. 
+        This interactive visualization breaks down these motivations across categories and subcategories: as you scroll and 
+        the chart comes into view, the donut will draw in, and you can hover over each segment to see how smaller motivations 
+        combine into broader categories. The data represented in the donut chart is derived from the DataReportal Global 
+        Digital Overview.
+      </p>
+      
+      <p>
+        At first glance, the main donut chart suggests that most people use social media simply for entertainment and passing time. 
+        But when we look closer at the subcategories, a different story appears: the single largest motivation is keeping in touch with friends and family. 
+        Many of the other reasons are also positive and wellbeing-oriented — staying connected with communities, finding inspiration, discovering new interests, supporting creators and brands they like, and even learning new things.
+        Together, these charts show that while social media can look like “just entertainment” from a distance, a big part of its appeal comes from helping people feel connected, informed, inspired, and emotionally supported in their everyday lives. 
+
+      </p>
+      <div>
+        <svg id="donut_chart2" width="1600" height="500"></svg>
+      </div>
+    </section>
+  </main>
+  <div id="conclusion-section">
+    <h1>Conclusion</h1>
+    <p>In the end, the question “social media: corruption or connection?” doesn’t really have a single neat answer. 
+      The same platforms that spread misinformation, fuel comparison, and amplify harmful behaviour are also the ones that 
+      help people stay in touch with family across continents, find support communities, discover new opportunities and share their voices. 
+      They are two sides of the same coin. The data in these visualisations shows how strongly people use social media to feel connected, 
+      informed and entertained, but it doesn’t erase the real risks of addiction, targeted manipulation and echo chambers. 
+      Both views are valid because they reflect different experiences and different ways of using the same tools. 
+      How social media shapes our lives depends on how platforms are designed and regulated, but also on how we choose to participate: 
+      who we follow, what we share, when we log off, and how critically we think about what we see.
+    </p>
+  </div>
+    <!--
+        The script is lilned after the body 
+        because the code inside index.js immediately runs. 
+    -->
+    
+    <script src="zmushta1.js"></script>
+    <!-- TO DO: ADD YOU JS FILE SCRIPTS HERE -->
+     <script src="abhinav.js"></script>
+    <script src="mvemaraj.js"></script>
+    <script src="rpeddago.js"></script>
+    <script src="chitwan-script.js"></script>
+
+  </body>
+</html>
